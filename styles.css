@@ -325,7 +325,11 @@ section { padding: clamp(80px, 10vw, 150px) 0; position: relative; }
 .ex { flex: var(--ar) 1 calc(var(--ar) * 130px); max-width: calc(var(--ar) * 250px); min-width: 0; margin: 0; }
 .exs { margin-top: 12px; }
 .ex img { width: 100%; aspect-ratio: var(--ar); object-fit: cover; }
-.ex figcaption { margin: 8px 0 10px; }
+.ex { container-type: inline-size; }
+.ex figcaption { display: flex; justify-content: space-between; align-items: center; gap: 4px 12px; background: var(--grey); color: var(--green); padding: 10px 12px 8px; }
+.fx .ex figcaption .d { font-size: 30px; color: var(--green); text-align: right; }
+@container (max-width: 190px) { .ex figcaption { padding: 10px 8px 8px; gap: 6px; min-height: 44px; } .fx .ex figcaption .d { font-size: 22px; } .ex figcaption .meta { font-size: 11px; } }
+@container (max-width: 120px) { .ex figcaption { padding: 10px 6px 8px; gap: 4px; } .fx .ex figcaption .d { font-size: 17px; white-space: nowrap; } .ex figcaption .meta { font-size: 10px; letter-spacing: 0; } }
 .s-ink .fx { border-top-color: rgb(255 255 255 / .2); }
 .s-ink .fx .d { color: var(--lime); }
 .fx-text { display: grid; gap: 12px; align-content: start; }
