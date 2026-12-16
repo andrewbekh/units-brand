@@ -47,6 +47,14 @@ document.querySelectorAll('section[data-label]:not(#top)').forEach(s => io.obser
 new IntersectionObserver(([en]) => btn.classList.toggle('in-section', !en.isIntersecting), { rootMargin: '-70px 0px 0px 0px' })
   .observe(document.getElementById('top'));
 
+// Стрілка нагору: з'являється після другого екрана
+const toTop = document.getElementById('toTop');
+const syncTop = () => toTop.classList.toggle('show', scrollY > innerHeight);
+addEventListener('scroll', syncTop, { passive: true });
+addEventListener('resize', syncTop);
+syncTop();
+toTop.addEventListener('click', () => scrollTo({ top: 0 }));
+
 // Відео грають тільки у видимій зоні
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (!reduceMotion) {

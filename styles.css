@@ -390,6 +390,8 @@ footer .d em { color: var(--lime); }
 .foot-row { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-top: 56px; padding-top: 20px; border-top: 1px solid rgb(255 255 255 / .2); }
 
 /* ── Тост ──────────────────────────────────── */
+.to-top { position: fixed; right: var(--gutter); bottom: 14px; z-index: 50; display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 0; border-radius: 999px; background: var(--white); color: var(--green); box-shadow: 0 0 0 1px rgb(1 43 46 / .12); cursor: pointer; opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
+.to-top.show { opacity: 1; visibility: visible; }
 .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, calc(100% + 40px)); opacity: 0; visibility: hidden; background: var(--green); color: var(--white); padding: 12px 20px; font: 700 13px/1 var(--text); text-transform: uppercase; letter-spacing: .06em; transition: transform .3s, opacity .3s, visibility .3s; z-index: 70; }
 .toast.show { transform: translate(-50%, 0); opacity: 1; visibility: visible; }
 
